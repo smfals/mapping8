@@ -6,6 +6,7 @@ import 'l10n/generated/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+import 'models/habit.dart';
 import 'providers/app_state.dart';
 import 'services/error_reporter.dart';
 import 'pages/login_page.dart';
@@ -69,7 +70,9 @@ class FocusFlowApp extends StatelessWidget {
             routes: {
               LoginPage.routeName: (_) => const LoginPage(),
               AppShell.routeName: (_) => const AppShell(),
-              HabitEditorPage.routeName: (_) => const HabitEditorPage(),
+              HabitEditorPage.routeName: (context) => HabitEditorPage(
+                    habit: ModalRoute.of(context)?.settings.arguments as Habit?,
+                  ),
             },
           );
         },

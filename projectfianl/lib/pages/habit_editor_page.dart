@@ -139,13 +139,13 @@ class _State extends State<HabitEditorPage> {
                     duration: const Duration(milliseconds: 180),
                     width: 42, height: 42,
                     decoration: BoxDecoration(
-                      color: sel ? _colors[_selectedIcon].withOpacity(0.15) : theme.cardColor,
+                      color: sel ? _colors[_selectedColor].withOpacity(0.15) : theme.cardColor,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: sel ? _colors[_selectedIcon] : Colors.grey.shade300, width: sel ? 2 : 1),
+                      border: Border.all(color: sel ? _colors[_selectedColor] : Colors.grey.shade300, width: sel ? 2 : 1),
                     ),
                     alignment: Alignment.center,
                     child: Text(_icons[i],
-                      style: TextStyle(fontSize: 18, color: sel ? _colors[_selectedIcon] : Colors.grey.shade700, fontWeight: FontWeight.w600)),
+                      style: TextStyle(fontSize: 18, color: sel ? _colors[_selectedColor] : Colors.grey.shade700, fontWeight: FontWeight.w600)),
                   ),
                 );
               }),

@@ -1,14 +1,11 @@
 ﻿// 入口：runZonedGuarded 三层异常捕获 + 柔和 Material 3 主题 + 路由表
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:intl/intl.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+import 'models/habit.dart';
 import 'providers/app_state.dart';
-import 'services/db_service.dart';
 import 'services/error_reporter.dart';
 import 'services/login_service.dart';
 import 'services/prefs_service.dart';
@@ -96,7 +93,9 @@ class BookShelfApp extends StatelessWidget {
             routes: {
               LoginPage.routeName: (_) => const LoginPage(),
               AppShell.routeName: (_) => const AppShell(),
-              HabitEditorPage.routeName: (_) => const HabitEditorPage(),
+              HabitEditorPage.routeName: (context) => HabitEditorPage(
+                    habit: ModalRoute.of(context)?.settings.arguments as Habit?,
+                  ),
             },
           );
         },
